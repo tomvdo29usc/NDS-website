@@ -1,0 +1,303 @@
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #ffffff; /* luxury clean white */
+  color: #1a1a1a;            /* dark text for contrast */
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+/* GLOBAL CONTAINER */
+.container {
+  max-width: 1200px;    /* limits width for luxury feel */
+  width: 90%;           /* responsive on smaller screens */
+  margin: 0 auto;       /* center horizontally */
+  padding: 0 20px;      /* space from edges */
+  box-sizing: border-box;
+  position: relative;   /* useful for absolute children like logo or button */
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 60px;
+  background: rgba(255, 255, 255, 0.85); /* light glass effect */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: background 0.3s ease, padding 0.3s ease;
+}
+
+/* Container inside navbar */
+.navbar .container {
+  max-width: 1200px;
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo left, button right */
+  position: relative;             /* for absolutely positioned nav-links */
+  padding: 0;
+}
+
+/* Logo on the left */
+.navbar .logo {
+  z-index: 2; /* ensure it stays above video */
+}
+
+.navbar .logo img {
+  height: 50px;
+  max-height: 60px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Nav links centered */
+.nav-links {
+  position: absolute;      /* independent from logo/button */
+  left: 50%;               /* start at horizontal center */
+  transform: translateX(-50%); /* perfect centering */
+  display: flex;
+  gap: 50px;               /* spacing between links */
+  align-items: center;
+  z-index: 2;
+}
+
+/* Links styling */
+.nav-links a {
+  text-decoration: none;
+  color: #1a1a1a;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #bfa14f; /* luxury gold accent */
+  transform: translateY(-2px);
+}
+
+/* CTA Button on the right */
+.navbar .btn {
+  background: #bfa14f; /* gold button */
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  z-index: 2; /* stay above video */
+}
+
+.navbar .btn:hover {
+  background: #ffd700;
+  color: #1a1a1a;
+  transform: translateY(-2px);
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  transform: translate(-50%, -50%) scale(1.05);
+  z-index: -1;
+  transition: transform 0.5s ease;
+}
+
+.overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  max-width: 800px;
+  z-index: 2;
+}
+
+/* Overlay text luxury styling */
+.overlay .headline-small {
+  font-size: 28px;
+  font-weight: 500;
+  color: #bfa14f; /* gold accent */
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  font-family: 'Playfair Display', serif;
+}
+
+.overlay .headline-big {
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+  color: #1a1a1a;
+}
+
+.overlay p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333333;
+  margin-bottom: 30px;
+}
+
+.overlay .btn {
+  background: #bfa14f;
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.overlay .btn:hover {
+  background: #ffd700;
+  color: #1a1a1a;
+  transform: translateY(-2px);
+}
+
+/* SECTIONS */
+section {
+  padding: 120px 60px;
+}
+
+/* HEADINGS */
+h2 {
+  font-size: 42px;
+  color: #1a1a1a;
+  margin-bottom: 40px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+}
+
+/* GRID / CARDS */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: space-between;
+}
+
+.card {
+  background: #f9f9f9;
+  padding: 40px;
+  border-radius: 15px;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* FEATURED CARD */
+.featured {
+  border: 2px solid #bfa14f;
+}
+
+/* PORTFOLIO */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.4s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* CTA SECTION */
+.cta {
+  text-align: center;
+  background: #f5f5f5;
+  color: #1a1a1a;
+  padding: 60px 40px;
+  border-radius: 15px;
+}
+
+.cta .btn {
+  background: #bfa14f;
+  color: #fff;
+}
+
+.cta .btn:hover {
+  background: #ffd700;
+  color: #1a1a1a;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 50px;
+  font-size: 14px;
+  color: #555555;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 1024px) {
+  .overlay .headline-big {
+    font-size: 48px;
+  }
+  .overlay .headline-small {
+    font-size: 24px;
+  }
+  .nav-links {
+    gap: 25px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .navbar .container {
+    flex-direction: column;
+    padding: 15px;
+  }
+  .nav-links {
+    margin-top: 15px;
+    gap: 15px;
+  }
+  .overlay .headline-big {
+    font-size: 36px;
+  }
+  .overlay .headline-small {
+    font-size: 20px;
+  }
+  .overlay p {
+    font-size: 14px;
+  }
+}
+
