@@ -269,35 +269,31 @@ footer {
 }
 
 /* RESPONSIVE */
-@media screen and (max-width: 1024px) {
-  .overlay .headline-big {
-    font-size: 48px;
-  }
-  .overlay .headline-small {
-    font-size: 24px;
-  }
-  .nav-links {
-    gap: 25px;
-  }
-}
-
 @media screen and (max-width: 768px) {
+
+  .navbar {
+    padding: 15px 20px;
+  }
+
   .navbar .container {
-    flex-direction: column;
-    padding: 15px;
+    flex-direction: row;
+    justify-content: space-between;
   }
+
+  /* Hide nav links by default (mobile menu later) */
   .nav-links {
-    margin-top: 15px;
-    gap: 15px;
+    display: none;
   }
-  .overlay .headline-big {
-    font-size: 36px;
+
+  /* Keep logo clean */
+  .logo img {
+    height: 40px;
   }
-  .overlay .headline-small {
-    font-size: 20px;
-  }
-  .overlay p {
-    font-size: 14px;
+
+  /* Button smaller */
+  .navbar .btn {
+    padding: 8px 16px;
+    font-size: 12px;
   }
 }
 
